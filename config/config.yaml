@@ -1,0 +1,31 @@
+# All the knobs for the agent live here. Nothing behavioral is hardcoded in src/.
+
+# One or more "owner/repo" strings to watch.
+repos:
+  - your-org/your-repo
+
+# How often the poller checks GitHub for new PRs / check-run status changes.
+poll_interval_seconds: 60
+
+# How many times the agent will attempt to auto-fix the SAME failing check
+# before giving up and asking a human for help. Prevents infinite fix loops.
+max_fix_attempts: 3
+
+# Passed to `claude -p --model <this>`. Leave blank to use the CLI's default model.
+claude_model: ""
+
+# Passed to `claude -p --allowedTools <this>`. Keeps Claude scoped to reading code,
+# editing files, git operations, and the GitHub MCP tools -- no free-form shell.
+allowed_tools: "Read,Grep,Glob,Edit,Bash(git *),mcp__github__*"
+
+# Branch the repo treats as production / where PRs merge into.
+default_branch: main
+
+# Where per-PR scratch clones are made. Wiped and safe to delete anytime.
+workspace_dir: workspace
+
+# Where structured logs are appended (read by the UI).
+log_file: logs/events.jsonl
+
+# Where poll state (last-seen SHAs, retry counts, handled run IDs) is persisted.
+state_file: state/state.json

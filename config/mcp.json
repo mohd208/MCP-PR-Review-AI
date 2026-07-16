@@ -1,0 +1,12 @@
+{
+  "_comment": "Template. ${GITHUB_TOKEN} is substituted by src/claude_runner.py at run time (see render_mcp_config) into a temp file -- the raw token never sits in a file on disk here or in process argv.",
+  "mcpServers": {
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${GITHUB_TOKEN}"
+      }
+    }
+  }
+}
